@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <!-- ═══ Meta Tags ═══ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>MY PERSON — Find Your Perfect Match | Premium Dating</title>
+  <meta name="description" content="MY PERSON is a premium dating platform designed for authentic connections. Verified profiles, advanced matching, and a safe community to find your person.">
+  <meta name="keywords" content="dating, online dating, relationships, matchmaking, find love, verified dating, safe dating">
+  <meta name="author" content="MY PERSON">
+  <meta name="robots" content="index, follow">
+
+  <!-- ═══ Open Graph ═══ -->
+  <meta property="og:title" content="MY PERSON — Find Your Perfect Match">
+  <meta property="og:description" content="Premium dating platform for authentic connections. Join thousands finding love on MY PERSON.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://myperson.com">
+  <meta property="og:image" content="images/hero-bg.png">
+
+  <!-- ═══ Twitter Card ═══ -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MY PERSON — Find Your Perfect Match">
+  <meta name="twitter:description" content="Premium dating platform for authentic connections.">
+
+  <!-- ═══ Favicon ═══ -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>">
+
+  <!-- ═══ Stylesheets ═══ -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- ═══ Structured Data (JSON-LD) ═══ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "MY PERSON",
+    "url": "https://myperson.com",
+    "description": "Premium dating platform for real, meaningful connections.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "12500"
+    }
+  }
+  </script>
+</head>
+<body class="loading">
+
+  <!-- ═══════════════════════════════════════════════════════
+       CINEMATIC VIDEO LOADER
+       Premium 4K-style loading experience with canvas 
+       particle effects, hearts, and brand reveal
+  ═══════════════════════════════════════════════════════ -->
+  <div id="video-loader" role="status" aria-label="Loading MY PERSON">
+    <!-- Background image for cinematic feel -->
+    <img src="images/loader-bg.png" alt="" class="loader-bg-image" aria-hidden="true">
+    
+    <!-- Brand Reveal Content -->
+    <div class="loader-content">
+      <h1 class="loader-logo">MY <span class="highlight">PERSON</span></h1>
+      <p class="loader-tagline">find your forever</p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="loader-progress">
+      <div class="loader-progress-bar">
+        <div class="loader-progress-fill"></div>
+      </div>
+      <p class="loader-progress-text">0%</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAVIGATION BAR
+       Sticky glassmorphism nav with theme toggle
+  ═══════════════════════════════════════════════════════ -->
+  <nav class="navbar" id="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <!-- Logo -->
+      <a href="index.html" class="nav-logo" aria-label="MY PERSON Home">
+        <div class="nav-logo-icon" aria-hidden="true">💕</div>
+        <span class="nav-logo-text">MY <span>PERSON</span></span>
+      </a>
+
+      <!-- Navigation Links -->
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="discover.html" class="nav-link">Discover</a></li>
+        <li><a href="safety.html" class="nav-link">Safety</a></li>
+        <li><a href="profile.html" class="nav-link">Profile</a></li>
+      </ul>
+
+      <!-- Nav Actions -->
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        <a href="login.html" class="btn btn--secondary nav-auth-btn" data-auth="login">Log In</a>
+        <a href="register.html" class="btn btn--primary nav-auth-btn" data-auth="signup">Sign Up</a>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO SECTION
+       Attention-capturing hero with animated particles,
+       floating hearts, stats, and dual CTA
+  ═══════════════════════════════════════════════════════ -->
+  <header class="hero" id="hero">
+    <!-- Background -->
+    <div class="hero-bg">
+      <img src="images/hero-bg.png" alt="" class="hero-bg-image" loading="eager" aria-hidden="true">
+      <div class="hero-bg-overlay"></div>
+    </div>
+
+    <!-- Floating Hearts -->
+    <div class="hero-particles" aria-hidden="true"></div>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        12,000+ Active Members
+      </div>
+
+      <h1 class="hero-title">
+        <span class="line">Find Your</span>
+        <span class="line"><span class="highlight">Person</span></span>
+      </h1>
+
+      <p class="hero-description">
+        The premium dating platform built for authentic connections. 
+        Verified profiles, meaningful conversations, and a safe space 
+        to discover someone truly special.
+      </p>
+
+      <div class="hero-cta">
+        <a href="register.html" class="btn btn--primary btn--xl btn--pulse" id="hero-cta-primary">
+          Start Your Journey →
+        </a>
+        <a href="about.html" class="btn btn--secondary btn--large" id="hero-cta-secondary">
+          Learn More
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-counter="12500" data-format="k">0</div>
+          <div class="hero-stat-label">Active Members</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-counter="3800" data-format="k">0</div>
+          <div class="hero-stat-label">Successful Matches</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-counter="98" data-format="percent">0</div>
+          <div class="hero-stat-label">Verified Profiles</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FEATURES SECTION
+       Key platform features with icon cards
+  ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-badge">✨ Why Choose Us</span>
+        <h2 class="section-title" id="features-title">Dating, <span class="text-gradient">Reimagined</span></h2>
+        <p class="section-subtitle">We've rethought every aspect of online dating to create a platform that prioritizes safety, authenticity, and real human connection.</p>
+      </div>
+
+      <div class="features-grid stagger-children">
+        <!-- Feature 1: Verified Profiles -->
+        <article class="feature-card" id="feature-verified">
+          <div class="feature-icon">🛡️</div>
+          <h3 class="feature-title">Verified Profiles</h3>
+          <p class="feature-description">
+            Every user goes through our comprehensive verification process including 
+            ID checks and photo verification. Feel confident that you're connecting 
+            with real, genuine people.
+          </p>
+        </article>
+
+        <!-- Feature 2: Smart Matching -->
+        <article class="feature-card" id="feature-matching">
+          <div class="feature-icon">🧠</div>
+          <h3 class="feature-title">Smart Matching</h3>
+          <p class="feature-description">
+            Our intelligent algorithm considers personality, interests, values, and 
+            lifestyle preferences to suggest compatible matches. Quality over quantity, 
+            always.
+          </p>
+        </article>
+
+        <!-- Feature 3: Safe & Secure -->
+        <article class="feature-card" id="feature-safety">
+          <div class="feature-icon">🔒</div>
+          <h3 class="feature-title">Safe & Secure</h3>
+          <p class="feature-description">
+            End-to-end encrypted messaging, 24/7 moderation, and robust reporting 
+            tools. Your safety is our top priority, and we enforce strict community 
+            guidelines.
+          </p>
+        </article>
+
+        <!-- Feature 4: Meaningful Connections -->
+        <article class="feature-card" id="feature-connections">
+          <div class="feature-icon">💝</div>
+          <h3 class="feature-title">Meaningful Connections</h3>
+          <p class="feature-description">
+            Detailed profiles encourage authentic self-expression. Get to know 
+            someone beyond a photo — discover their passions, values, and what 
+            makes them unique.
+          </p>
+        </article>
+
+        <!-- Feature 5: Anti-Predator System -->
+        <article class="feature-card" id="feature-protection">
+          <div class="feature-icon">⚡</div>
+          <h3 class="feature-title">Advanced Protection</h3>
+          <p class="feature-description">
+            AI-powered content moderation, age verification, and behavioral analysis 
+            to identify and remove bad actors. We maintain a zero-tolerance policy 
+            for harassment.
+          </p>
+        </article>
+
+        <!-- Feature 6: Premium Experience -->
+        <article class="feature-card" id="feature-premium">
+          <div class="feature-icon">👑</div>
+          <h3 class="feature-title">Premium Experience</h3>
+          <p class="feature-description">
+            Unlock unlimited likes, see who viewed your profile, boost your 
+            visibility, and get priority matching. Stand out from the crowd with 
+            premium features.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HOW IT WORKS SECTION
+       Step-by-step process guide
+  ═══════════════════════════════════════════════════════ -->
+  <section class="section section--alt" id="how-it-works" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-badge">💡 How It Works</span>
+        <h2 class="section-title" id="how-title">Your Journey to <span class="text-gradient">Love</span></h2>
+        <p class="section-subtitle">Finding your person is simple. Follow these four easy steps to start your journey.</p>
+      </div>
+
+      <div class="steps-grid stagger-children">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3 class="step-title">Create Your Profile</h3>
+          <p class="step-description">Sign up and build a comprehensive profile that showcases who you truly are. Add photos, interests, and what you're looking for.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3 class="step-title">Get Verified</h3>
+          <p class="step-description">Complete our verification process to earn your verified badge. It keeps the community safe and builds trust with potential matches.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3 class="step-title">Discover Matches</h3>
+          <p class="step-description">Browse curated profiles tailored to your preferences. Like, super-like, or pass — the choice is yours. Quality matches await.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h3 class="step-title">Connect & Chat</h3>
+          <p class="step-description">When you match, start a meaningful conversation. Our platform provides the tools for authentic connections to flourish naturally.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       TESTIMONIALS / SUCCESS STORIES
+  ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="testimonials" aria-labelledby="testimonials-title">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-badge">💕 Love Stories</span>
+        <h2 class="section-title" id="testimonials-title">Real People, <span class="text-gradient">Real Love</span></h2>
+        <p class="section-subtitle">Hear from couples who found their person on our platform.</p>
+      </div>
+
+      <div class="testimonials-grid stagger-children">
+        <!-- Testimonial 1 -->
+        <article class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "I was skeptical about online dating until I tried MY PERSON. The verification 
+            process made me feel safe, and the quality of matches was incredible. I met 
+            my fiancé within two months!"
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #C41E3A, #E74C6F)">A</div>
+            <div>
+              <div class="testimonial-name">Angela & Tom</div>
+              <div class="testimonial-info">Matched 14 months ago • Now engaged</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Testimonial 2 -->
+        <article class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "What sets MY PERSON apart is the emphasis on real profiles. No fake accounts, 
+            no catfishing. I appreciated that everyone had to verify their identity. Found 
+            my soulmate here!"
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #1a1a2e, #3d3d5c)">M</div>
+            <div>
+              <div class="testimonial-name">Michael & Sarah</div>
+              <div class="testimonial-info">Matched 8 months ago • Living together</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Testimonial 3 -->
+        <article class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "The detailed profiles made all the difference. I could see beyond just photos — 
+            I knew about her interests, values, and what she was looking for. We clicked 
+            instantly from our very first chat."
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background: linear-gradient(135deg, #8B0000, #C41E3A)">D</div>
+            <div>
+              <div class="testimonial-name">David & Grace</div>
+              <div class="testimonial-info">Matched 11 months ago • Just married! 🎉</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       CTA SECTION
+       Final call-to-action before footer
+  ═══════════════════════════════════════════════════════ -->
+  <section class="cta-section" id="cta" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-content fade-in">
+        <h2 class="cta-title" id="cta-title">Ready to Find Your Person?</h2>
+        <p class="cta-text">Join thousands of verified members who've found authentic love. Your person is waiting — take the first step today.</p>
+        <a href="register.html" class="btn btn--white btn--xl" id="cta-signup-btn">
+          Create Free Account →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+       Site links, brand info, social links, legal
+  ═══════════════════════════════════════════════════════ -->
+  <footer class="footer" id="main-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="nav-logo-icon" aria-hidden="true">💕</div>
+            <span class="nav-logo-text">MY <span>PERSON</span></span>
+          </a>
+          <p>The premium dating platform built for authentic, meaningful connections. Find your person today with verified profiles and a safe community.</p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#" aria-label="Facebook" title="Facebook">📘</a>
+            <a href="#" aria-label="Instagram" title="Instagram">📸</a>
+            <a href="#" aria-label="Twitter" title="Twitter">🐦</a>
+            <a href="#" aria-label="TikTok" title="TikTok">🎵</a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="discover.html">Discover</a></li>
+            <li><a href="safety.html">Safety Guide</a></li>
+            <li><a href="register.html">Sign Up</a></li>
+          </ul>
+        </div>
+
+        <!-- Resources -->
+        <div>
+          <h3 class="footer-heading">Resources</h3>
+          <ul class="footer-links">
+            <li><a href="safety.html">Safety Tips</a></li>
+            <li><a href="safety.html#guidelines">Community Guidelines</a></li>
+            <li><a href="#">Dating Advice</a></li>
+            <li><a href="#">Success Stories</a></li>
+            <li><a href="#">Help Center</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div>
+          <h3 class="footer-heading">Legal</h3>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">GDPR Compliance</a></li>
+            <li><a href="about.html#contact">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 MY PERSON. All rights reserved. Made with ❤️ for genuine connections.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HELP BUTTON & PANEL
+       Floating help button with business/contact details
+  ═══════════════════════════════════════════════════════ -->
+  <button class="help-btn" id="help-btn" aria-label="Open help panel" aria-expanded="false" title="Need help?">
+    ❓
+  </button>
+
+  <aside class="help-panel" id="help-panel" role="dialog" aria-labelledby="help-panel-title">
+    <div class="help-panel-header">
+      <h3 class="help-panel-title" id="help-panel-title">Help & Support</h3>
+      <button class="help-panel-close" aria-label="Close help panel">✕</button>
+    </div>
+    <div class="help-panel-body">
+      <div class="help-item">
+        <div class="help-item-icon">📧</div>
+        <div class="help-item-content">
+          <h4>Email Support</h4>
+          <p><a href="mailto:support@myperson.com">support@myperson.com</a></p>
+        </div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">📞</div>
+        <div class="help-item-content">
+          <h4>Phone Support</h4>
+          <p>+254 700 123 456 (Mon-Fri, 9am-6pm EAT)</p>
+        </div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">💬</div>
+        <div class="help-item-content">
+          <h4>Live Chat</h4>
+          <p>Available 24/7 for premium members</p>
+        </div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">🛡️</div>
+        <div class="help-item-content">
+          <h4>Report a Concern</h4>
+          <p>If you feel unsafe, <a href="safety.html">visit our safety page</a> or contact us immediately.</p>
+        </div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">📍</div>
+        <div class="help-item-content">
+          <h4>Our Office</h4>
+          <p>Westlands, Nairobi, Kenya</p>
+        </div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">⏰</div>
+        <div class="help-item-content">
+          <h4>Business Hours</h4>
+          <p>Monday - Friday: 9:00 AM - 6:00 PM EAT<br>Weekend support via email only</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══ Scripts ═══ -->
+  <script src="js/loader.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+
+  <!-- Theme toggle event listener -->
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      window.MyPerson?.ThemeManager?.toggle();
+    });
+  </script>
+</body>
+</html>

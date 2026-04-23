@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Matches — MY PERSON | Browse Verified Profiles</title>
+  <meta name="description" content="Browse verified profiles on MY PERSON. Filter by age, location, and interests to find your perfect match.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ═══ Navigation ═══ -->
+  <nav class="navbar scrolled" id="main-nav" role="navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon" aria-hidden="true">💕</div>
+        <span class="nav-logo-text">MY <span>PERSON</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="discover.html" class="nav-link active">Discover</a></li>
+        <li><a href="safety.html" class="nav-link">Safety</a></li>
+        <li><a href="profile.html" class="nav-link">Profile</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        <a href="login.html" class="btn btn--secondary nav-auth-btn" data-auth="login">Log In</a>
+        <a href="register.html" class="btn btn--primary nav-auth-btn" data-auth="signup">Sign Up</a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+          <div class="hamburger"><span></span><span></span><span></span></div>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════
+       DISCOVER PAGE
+       Two-column layout: Filters sidebar + Profile cards grid
+  ═══════════════════════════════════════════════════════ -->
+  <main class="container">
+    <div class="discover-layout">
+
+      <!-- ═══ Filters Sidebar ═══ -->
+      <aside class="discover-sidebar" aria-label="Filter profiles">
+        <!-- Age Filter -->
+        <div class="filter-section">
+          <h3 class="filter-title">🎂 Age Range</h3>
+          <div style="display: flex; gap: var(--space-3); align-items: center;">
+            <input type="range" class="range-slider" id="filter-age-min" min="18" max="60" value="18" style="flex:1;">
+            <span style="font-size: var(--fs-sm); color: var(--text-tertiary);">to</span>
+            <input type="range" class="range-slider" id="filter-age-max" min="18" max="60" value="50" style="flex:1;">
+          </div>
+          <div class="range-value" id="filter-age-value">18 - 50</div>
+        </div>
+
+        <!-- Distance Filter -->
+        <div class="filter-section">
+          <h3 class="filter-title">📍 Distance</h3>
+          <input type="range" class="range-slider" id="filter-distance" min="1" max="100" value="50">
+          <div class="range-value" id="filter-distance-value">50 km</div>
+        </div>
+
+        <!-- Gender Filter -->
+        <div class="filter-section">
+          <h3 class="filter-title">👤 Show Me</h3>
+          <select class="form-input" id="filter-gender" style="font-size: var(--fs-sm);">
+            <option value="all">Everyone</option>
+            <option value="female">Women</option>
+            <option value="male">Men</option>
+          </select>
+        </div>
+
+        <!-- Looking For Filter -->
+        <div class="filter-section">
+          <h3 class="filter-title">💕 Looking For</h3>
+          <select class="form-input" id="filter-looking" style="font-size: var(--fs-sm);">
+            <option value="all">Any</option>
+            <option value="relationship">Relationship</option>
+            <option value="casual">Casual Dating</option>
+            <option value="friendship">Friendship</option>
+            <option value="marriage">Marriage</option>
+          </select>
+        </div>
+
+        <!-- Reset Button -->
+        <button class="btn btn--secondary" id="filter-reset" style="width: 100%;">
+          Reset Filters
+        </button>
+      </aside>
+
+      <!-- ═══ Profile Cards Grid ═══ -->
+      <section class="discover-main" aria-label="Discover profiles">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6);">
+          <div>
+            <h1 style="font-family: var(--font-heading); font-size: var(--fs-2xl); font-weight: var(--fw-bold);">
+              Discover
+            </h1>
+            <p style="color: var(--text-secondary); font-size: var(--fs-sm); margin-top: var(--space-1);">
+              Find people who match your vibe
+            </p>
+          </div>
+          <div style="display: flex; gap: var(--space-2);">
+            <button class="btn btn--ghost btn--icon" title="Grid view" style="background: var(--accent-light); color: var(--accent-primary);">
+              ▦
+            </button>
+          </div>
+        </div>
+
+        <!-- Cards Container (Populated by JS) -->
+        <div class="discover-cards" id="discover-cards">
+          <!-- Profile cards are dynamically rendered here -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MATCH POPUP OVERLAY
+       Shown when user matches with another profile
+  ═══════════════════════════════════════════════════════ -->
+  <div class="match-overlay" id="match-overlay" role="dialog" aria-label="You have a match!">
+    <div class="match-content">
+      <h2 class="match-title">It's a Match! 💕</h2>
+      <p class="match-text">You and someone liked each other!</p>
+      
+      <div class="match-avatars">
+        <div class="match-avatar match-avatar-you" style="background: linear-gradient(135deg, #C41E3A, #E74C6F);">?</div>
+        <span class="match-heart">❤️</span>
+        <div class="match-avatar match-avatar-them" style="background: linear-gradient(135deg, #1a1a2e, #3d3d5c);">?</div>
+      </div>
+
+      <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+        <button class="btn btn--primary btn--large match-message-btn">
+          💬 Send a Message
+        </button>
+        <button class="btn btn--ghost btn--large match-close" style="color: rgba(255,255,255,0.7);">
+          Keep Browsing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="nav-logo-icon" aria-hidden="true">💕</div>
+            <span class="nav-logo-text">MY <span>PERSON</span></span>
+          </a>
+          <p>The premium dating platform built for authentic connections.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Instagram">📸</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="safety.html">Safety Guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Resources</h3>
+          <ul class="footer-links">
+            <li><a href="safety.html">Safety Tips</a></li>
+            <li><a href="#">Help Center</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Legal</h3>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 MY PERSON. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ Help Button ═══ -->
+  <button class="help-btn" id="help-btn" aria-label="Open help panel">❓</button>
+  <aside class="help-panel" id="help-panel" role="dialog" aria-labelledby="help-panel-title">
+    <div class="help-panel-header">
+      <h3 class="help-panel-title" id="help-panel-title">Discover Help</h3>
+      <button class="help-panel-close" aria-label="Close">✕</button>
+    </div>
+    <div class="help-panel-body">
+      <div class="help-item">
+        <div class="help-item-icon">❤️</div>
+        <div class="help-item-content"><h4>How to Like</h4><p>Click the heart button on any profile card to like them. If they like you back, it's a match!</p></div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">⭐</div>
+        <div class="help-item-content"><h4>Super Like</h4><p>Super likes let someone know you're especially interested. Use them wisely — they stand out!</p></div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">🔍</div>
+        <div class="help-item-content"><h4>Filters</h4><p>Use the sidebar filters to narrow down your search by age, distance, and preferences.</p></div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">🛡️</div>
+        <div class="help-item-content"><h4>Report</h4><p>See something concerning? Report profiles immediately. Our safety team reviews all reports.</p></div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">📧</div>
+        <div class="help-item-content"><h4>Support</h4><p><a href="mailto:support@myperson.com">support@myperson.com</a></p></div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/discover.js"></script>
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      window.MyPerson?.ThemeManager?.toggle();
+    });
+  </script>
+</body>
+</html>

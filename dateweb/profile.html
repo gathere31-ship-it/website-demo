@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — MY PERSON | Manage Your Dating Profile</title>
+  <meta name="description" content="View and edit your MY PERSON profile. Add photos, update your bio, and manage your dating preferences.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ═══ Navigation ═══ -->
+  <nav class="navbar scrolled" id="main-nav" role="navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon" aria-hidden="true">💕</div>
+        <span class="nav-logo-text">MY <span>PERSON</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="discover.html" class="nav-link">Discover</a></li>
+        <li><a href="safety.html" class="nav-link">Safety</a></li>
+        <li><a href="profile.html" class="nav-link active">Profile</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        <a href="login.html" class="btn btn--secondary nav-auth-btn" data-auth="login">Log In</a>
+        <a href="register.html" class="btn btn--primary nav-auth-btn" data-auth="signup">Sign Up</a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+          <div class="hamburger"><span></span><span></span><span></span></div>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PROFILE PAGE
+       User profile display with edit capabilities
+  ═══════════════════════════════════════════════════════ -->
+  <main class="profile-container container" id="profile-page">
+
+    <!-- Profile Completion Bar -->
+    <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: var(--space-5) var(--space-6); margin-bottom: var(--space-8);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3);">
+        <span style="font-size: var(--fs-sm); font-weight: var(--fw-semibold);">Profile Completion</span>
+        <span style="font-size: var(--fs-sm); color: var(--accent-primary); font-weight: var(--fw-semibold);" id="profile-completion-text">0% Complete</span>
+      </div>
+      <div style="width: 100%; height: 6px; background: var(--bg-tertiary); border-radius: var(--radius-full); overflow: hidden;">
+        <div id="profile-completion-bar" style="height: 100%; width: 0%; background: var(--accent-primary); border-radius: var(--radius-full); transition: width 0.5s ease;"></div>
+      </div>
+    </div>
+
+    <!-- ═══ Profile Header ═══ -->
+    <div class="profile-header">
+      <!-- Profile Photo -->
+      <div class="profile-photo-main">
+        <img src="" alt="Profile photo" style="display: none;" loading="lazy">
+        <div class="profile-photo-placeholder" style="background: linear-gradient(135deg, #C41E3A, #E74C6F);">
+          ?
+        </div>
+      </div>
+
+      <!-- Profile Details -->
+      <div class="profile-details">
+        <h1 class="profile-name">
+          <span class="profile-display-field" id="profile-display-name">Your Name</span>
+          <span class="profile-display-field" id="profile-display-age" style="font-family: var(--font-body); font-weight: var(--fw-regular); color: var(--text-secondary); font-size: var(--fs-2xl);"></span>
+          <span class="verified-badge" style="display: none;">✓ Verified</span>
+        </h1>
+
+        <div class="profile-meta">
+          <div class="profile-meta-item">
+            📍 <span class="profile-display-field" id="profile-display-location">Add location</span>
+          </div>
+          <div class="profile-meta-item">
+            💼 <span class="profile-display-field" id="profile-display-occupation">Add occupation</span>
+          </div>
+          <div class="profile-meta-item">
+            🎓 <span class="profile-display-field" id="profile-display-education">Add education</span>
+          </div>
+        </div>
+
+        <div class="profile-bio profile-display-field" id="profile-display-bio">
+          Add a bio to help others get to know you...
+        </div>
+
+        <!-- Edit Fields (hidden by default) -->
+        <div class="profile-edit-field" style="display: none; margin-top: var(--space-4);">
+          <div class="form-group">
+            <label class="form-label" for="edit-bio">Bio</label>
+            <textarea class="form-input" id="edit-bio" rows="3" placeholder="Write about yourself..."></textarea>
+          </div>
+          <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
+            <div class="form-group">
+              <label class="form-label" for="edit-occupation">Occupation</label>
+              <input type="text" class="form-input" id="edit-occupation" placeholder="Your occupation">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="edit-location">Location</label>
+              <input type="text" class="form-input" id="edit-location" placeholder="City, Country">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="edit-education">Education</label>
+            <input type="text" class="form-input" id="edit-education" placeholder="Education level">
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: flex; gap: var(--space-3); margin-top: var(--space-6); flex-wrap: wrap;">
+          <button class="btn btn--primary" id="edit-profile-btn">✏️ Edit Profile</button>
+          <button class="btn btn--primary" id="save-profile-btn" style="display: none;">💾 Save Changes</button>
+          <button class="btn btn--secondary" id="cancel-edit-btn" style="display: none;">Cancel</button>
+          <a href="discover.html" class="btn btn--secondary">💕 Discover</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Interests Section ═══ -->
+    <div class="profile-section">
+      <h2 class="profile-section-title">💡 Interests & Hobbies</h2>
+      <div class="profile-interests" id="profile-interests">
+        <span class="interest-tag" style="opacity: 0.5;">No interests added yet. Edit your profile to add some!</span>
+      </div>
+    </div>
+
+    <!-- ═══ Details Section ═══ -->
+    <div class="profile-section">
+      <h2 class="profile-section-title">📋 About Me</h2>
+      <div class="profile-detail-grid">
+        <div class="profile-detail-item" id="detail-occupation" style="display: none;"></div>
+        <div class="profile-detail-item" id="detail-education" style="display: none;"></div>
+        <div class="profile-detail-item" id="detail-height" style="display: none;"></div>
+        <div class="profile-detail-item" id="detail-smoking" style="display: none;"></div>
+        <div class="profile-detail-item" id="detail-drinking" style="display: none;"></div>
+        <div class="profile-detail-item" id="detail-religion" style="display: none;"></div>
+        <div class="profile-detail-item" id="detail-looking" style="display: none;"></div>
+        <div class="profile-detail-item" id="detail-interested" style="display: none;"></div>
+      </div>
+    </div>
+
+    <!-- ═══ Photo Gallery ═══ -->
+    <div class="profile-section">
+      <h2 class="profile-section-title">📸 Photo Gallery</h2>
+      <div class="photo-upload-grid">
+        <div class="photo-upload-item gallery-upload-item">
+          <span class="upload-icon">📷</span>
+          <span class="upload-text">Add Photo</span>
+        </div>
+        <div class="photo-upload-item gallery-upload-item">
+          <span class="upload-icon">📷</span>
+          <span class="upload-text">Add Photo</span>
+        </div>
+        <div class="photo-upload-item gallery-upload-item">
+          <span class="upload-icon">📷</span>
+          <span class="upload-text">Add Photo</span>
+        </div>
+        <div class="photo-upload-item gallery-upload-item">
+          <span class="upload-icon">📷</span>
+          <span class="upload-text">Add Photo</span>
+        </div>
+        <div class="photo-upload-item gallery-upload-item">
+          <span class="upload-icon">📷</span>
+          <span class="upload-text">Add Photo</span>
+        </div>
+        <div class="photo-upload-item gallery-upload-item">
+          <span class="upload-icon">📷</span>
+          <span class="upload-text">Add Photo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Account Settings ═══ -->
+    <div class="profile-section">
+      <h2 class="profile-section-title">⚙️ Account Settings</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-4);">
+        <a href="safety.html" class="btn btn--secondary">🛡️ Safety Settings</a>
+        <button class="btn btn--secondary" onclick="ProfilePage.logout()">🚪 Log Out</button>
+        <button class="btn btn--ghost" style="color: var(--error);" onclick="ProfilePage.deleteAccount()">🗑️ Delete Account</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <div class="nav-logo-icon" aria-hidden="true">💕</div>
+            <span class="nav-logo-text">MY <span>PERSON</span></span>
+          </a>
+          <p>The premium dating platform built for authentic connections.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Instagram">📸</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="discover.html">Discover</a></li>
+            <li><a href="safety.html">Safety</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Resources</h3>
+          <ul class="footer-links">
+            <li><a href="safety.html">Safety Tips</a></li>
+            <li><a href="#">Help Center</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Legal</h3>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 MY PERSON. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ Help Button ═══ -->
+  <button class="help-btn" id="help-btn" aria-label="Open help panel">❓</button>
+  <aside class="help-panel" id="help-panel" role="dialog" aria-labelledby="help-panel-title">
+    <div class="help-panel-header">
+      <h3 class="help-panel-title" id="help-panel-title">Profile Help</h3>
+      <button class="help-panel-close" aria-label="Close">✕</button>
+    </div>
+    <div class="help-panel-body">
+      <div class="help-item">
+        <div class="help-item-icon">✏️</div>
+        <div class="help-item-content"><h4>Edit Profile</h4><p>Click "Edit Profile" to update your bio, occupation, location, and education.</p></div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">📸</div>
+        <div class="help-item-content"><h4>Add Photos</h4><p>Click any photo slot to upload images. Max 5MB per photo.</p></div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">⭐</div>
+        <div class="help-item-content"><h4>Complete Profile</h4><p>Complete profiles get up to 3x more matches. Fill in all sections!</p></div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">📧</div>
+        <div class="help-item-content"><h4>Support</h4><p><a href="mailto:support@myperson.com">support@myperson.com</a></p></div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      window.MyPerson?.ThemeManager?.toggle();
+    });
+  </script>
+</body>
+</html>

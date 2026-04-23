@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — MY PERSON | Create Your Account</title>
+  <meta name="description" content="Join MY PERSON today. Create your verified profile and start meeting genuine people in a safe dating community.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ═══ Navigation ═══ -->
+  <nav class="navbar scrolled" id="main-nav" role="navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon" aria-hidden="true">💕</div>
+        <span class="nav-logo-text">MY <span>PERSON</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="discover.html" class="nav-link">Discover</a></li>
+        <li><a href="safety.html" class="nav-link">Safety</a></li>
+        <li><a href="profile.html" class="nav-link">Profile</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        <a href="login.html" class="btn btn--secondary">Log In</a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu">
+          <div class="hamburger"><span></span><span></span><span></span></div>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MULTI-STEP REGISTRATION FORM
+       5 steps: Basic Info → ID Verification → About You → 
+       Preferences → Photos & Terms
+  ═══════════════════════════════════════════════════════ -->
+  <main class="section" style="padding-top: calc(var(--nav-height) + var(--space-8));">
+    <div class="container">
+      <div id="registration-form" class="multistep-form">
+
+        <!-- Step Indicators -->
+        <div class="form-steps-indicator" role="progressbar" aria-label="Registration progress">
+          <div class="step-indicator active" aria-label="Step 1">1</div>
+          <div class="step-line"></div>
+          <div class="step-indicator" aria-label="Step 2">2</div>
+          <div class="step-line"></div>
+          <div class="step-indicator" aria-label="Step 3">3</div>
+          <div class="step-line"></div>
+          <div class="step-indicator" aria-label="Step 4">4</div>
+          <div class="step-line"></div>
+          <div class="step-indicator" aria-label="Step 5">5</div>
+        </div>
+
+        <!-- ═══ STEP 1: Basic Information ═══ -->
+        <div class="form-step active" data-step="1">
+          <h2 class="form-step-title">Let's Get Started</h2>
+          <p class="form-step-subtitle">Tell us about yourself. All fields are required for your safety.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reg-firstname">First Name <span class="required">*</span></label>
+              <input type="text" class="form-input" id="reg-firstname" placeholder="Your first name" required autocomplete="given-name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-lastname">Last Name <span class="required">*</span></label>
+              <input type="text" class="form-input" id="reg-lastname" placeholder="Your last name" required autocomplete="family-name">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email Address <span class="required">*</span></label>
+            <input type="email" class="form-input" id="reg-email" placeholder="your@email.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-phone">Phone Number <span class="required">*</span></label>
+            <input type="tel" class="form-input" id="reg-phone" placeholder="+254 700 000 000" required autocomplete="tel">
+            <span class="form-hint">We'll send a verification code to this number.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password <span class="required">*</span></label>
+            <input type="password" class="form-input" id="reg-password" placeholder="Create a strong password" required autocomplete="new-password" minlength="8">
+            <div class="password-strength">
+              <div class="strength-bar">
+                <div class="strength-segment"></div>
+                <div class="strength-segment"></div>
+                <div class="strength-segment"></div>
+                <div class="strength-segment"></div>
+              </div>
+              <span class="strength-text"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm-password">Confirm Password <span class="required">*</span></label>
+            <input type="password" class="form-input" id="reg-confirm-password" placeholder="Confirm your password" required autocomplete="new-password">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reg-dob">Date of Birth <span class="required">*</span></label>
+              <input type="date" class="form-input" id="reg-dob" required>
+              <span class="form-hint">You must be at least 18 years old.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-gender">Gender <span class="required">*</span></label>
+              <select class="form-input" id="reg-gender" required>
+                <option value="">Select your gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="nonbinary">Non-binary</option>
+                <option value="other">Other</option>
+                <option value="prefer-not">Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <div></div>
+            <button type="button" class="btn btn--primary btn--large btn-next">Continue →</button>
+          </div>
+        </div>
+
+        <!-- ═══ STEP 2: Identity Verification ═══ -->
+        <div class="form-step" data-step="2">
+          <h2 class="form-step-title">🛡️ Identity Verification</h2>
+          <p class="form-step-subtitle">We verify every member to keep our community safe. This protects you from fake profiles and keeps minors off the platform.</p>
+
+          <div style="background: var(--accent-light); border: 1px solid rgba(196,30,58,0.2); border-radius: var(--radius-lg); padding: var(--space-5); margin-bottom: var(--space-6);">
+            <p style="font-size: var(--fs-sm); color: var(--accent-primary); font-weight: var(--fw-medium); margin-bottom: var(--space-2);">🔒 Why do we verify?</p>
+            <p style="font-size: var(--fs-sm); color: var(--text-secondary); line-height: var(--lh-relaxed);">
+              Identity verification is our strongest tool against catfishing, minors posing as adults, 
+              and predatory behavior. Your ID information is encrypted and never shared with other users.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-id-type">ID Type <span class="required">*</span></label>
+            <select class="form-input" id="reg-id-type" required>
+              <option value="">Select ID type</option>
+              <option value="national-id">National ID Card</option>
+              <option value="passport">Passport</option>
+              <option value="driving-license">Driving License</option>
+              <option value="student-id">Student ID (with additional verification)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-id-number">ID Number <span class="required">*</span></label>
+            <input type="text" class="form-input" id="reg-id-number" placeholder="Enter your ID number" required>
+            <span class="form-hint">Your ID number is encrypted and stored securely. It is never visible to other users.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">ID Photo Upload</label>
+            <div class="photo-upload-item" id="id-photo-upload" style="height: 200px; width: 100%;">
+              <span class="upload-icon">🪪</span>
+              <span class="upload-text">Upload a clear photo of your ID</span>
+            </div>
+            <span class="form-hint">Photo should be clear, well-lit, and show the full ID document.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Selfie Verification</label>
+            <div class="photo-upload-item" id="selfie-upload" style="height: 200px; width: 100%;">
+              <span class="upload-icon">🤳</span>
+              <span class="upload-text">Take a selfie to match with your ID</span>
+            </div>
+            <span class="form-hint">We compare your selfie with your ID photo to verify your identity.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-check">
+              <input type="checkbox" id="reg-agree-verify" required>
+              <span>I consent to identity verification and confirm that I am at least 18 years old. I understand that MY PERSON will process my ID for verification purposes only, in accordance with the <a href="#" style="color: var(--accent-primary);">Privacy Policy</a>.</span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn--secondary btn--large btn-prev">← Back</button>
+            <button type="button" class="btn btn--primary btn--large btn-next">Continue →</button>
+          </div>
+        </div>
+
+        <!-- ═══ STEP 3: About You ═══ -->
+        <div class="form-step" data-step="3">
+          <h2 class="form-step-title">Tell Us About You</h2>
+          <p class="form-step-subtitle">The more you share, the better your matches will be. Be authentic!</p>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-bio">About Me <span class="required">*</span> <span class="form-hint" style="display: inline;">(min. 50 characters)</span></label>
+            <textarea class="form-input" id="reg-bio" rows="4" placeholder="Write something genuine about yourself. What makes you unique? What are you passionate about? What kind of connection are you looking for?" required minlength="50"></textarea>
+            <span class="form-hint" id="bio-counter">0 / 50 minimum characters</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reg-occupation">Occupation <span class="required">*</span></label>
+              <input type="text" class="form-input" id="reg-occupation" placeholder="What do you do?" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-location">Location <span class="required">*</span></label>
+              <input type="text" class="form-input" id="reg-location" placeholder="City, Country" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reg-education">Education <span class="required">*</span></label>
+              <select class="form-input" id="reg-education" required>
+                <option value="">Select education level</option>
+                <option value="high-school">High School</option>
+                <option value="diploma">Diploma</option>
+                <option value="bachelors">Bachelor's Degree</option>
+                <option value="masters">Master's Degree</option>
+                <option value="doctorate">Doctorate</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-height">Height (cm)</label>
+              <input type="number" class="form-input" id="reg-height" placeholder="e.g. 170" min="120" max="250">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reg-smoking">Smoking</label>
+              <select class="form-input" id="reg-smoking">
+                <option value="">Select</option>
+                <option value="never">Never</option>
+                <option value="occasionally">Occasionally</option>
+                <option value="regularly">Regularly</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-drinking">Drinking</label>
+              <select class="form-input" id="reg-drinking">
+                <option value="">Select</option>
+                <option value="never">Never</option>
+                <option value="socially">Socially</option>
+                <option value="occasionally">Occasionally</option>
+                <option value="regularly">Regularly</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-religion">Religion</label>
+            <select class="form-input" id="reg-religion">
+              <option value="">Prefer not to say</option>
+              <option value="christianity">Christianity</option>
+              <option value="islam">Islam</option>
+              <option value="hinduism">Hinduism</option>
+              <option value="buddhism">Buddhism</option>
+              <option value="jewish">Judaism</option>
+              <option value="spiritual">Spiritual</option>
+              <option value="agnostic">Agnostic</option>
+              <option value="atheist">Atheist</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <!-- Interests Tags -->
+          <div class="form-group">
+            <label class="form-label">Interests <span class="required">*</span> <span class="form-hint" style="display: inline;">(min. 3, max 10)</span></label>
+            <div class="tags-container" id="interests-container">
+              <input type="text" class="tags-input" placeholder="Type an interest and press Enter...">
+            </div>
+          </div>
+
+          <!-- Suggested Interests -->
+          <div class="form-group">
+            <label class="form-label" style="font-size: var(--fs-xs); color: var(--text-tertiary);">Suggested interests — click to add:</label>
+            <div id="interest-suggestions" style="display: flex; flex-wrap: wrap; gap: var(--space-2);"></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn--secondary btn--large btn-prev">← Back</button>
+            <button type="button" class="btn btn--primary btn--large btn-next">Continue →</button>
+          </div>
+        </div>
+
+        <!-- ═══ STEP 4: Preferences ═══ -->
+        <div class="form-step" data-step="4">
+          <h2 class="form-step-title">Your Preferences</h2>
+          <p class="form-step-subtitle">Help us find the right matches for you.</p>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-looking-for">What are you looking for? <span class="required">*</span></label>
+            <select class="form-input" id="reg-looking-for" required>
+              <option value="">Select</option>
+              <option value="relationship">Serious Relationship</option>
+              <option value="casual">Casual Dating</option>
+              <option value="friendship">Friendship</option>
+              <option value="marriage">Marriage</option>
+              <option value="not-sure">Not Sure Yet</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-interested-in">Interested In <span class="required">*</span></label>
+            <select class="form-input" id="reg-interested-in" required>
+              <option value="">Select</option>
+              <option value="men">Men</option>
+              <option value="women">Women</option>
+              <option value="everyone">Everyone</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Preferred Age Range</label>
+            <div class="form-row">
+              <div>
+                <label class="form-label" for="reg-age-min" style="font-size: var(--fs-xs);">Minimum Age</label>
+                <input type="number" class="form-input" id="reg-age-min" value="18" min="18" max="80">
+              </div>
+              <div>
+                <label class="form-label" for="reg-age-max" style="font-size: var(--fs-xs);">Maximum Age</label>
+                <input type="number" class="form-input" id="reg-age-max" value="40" min="18" max="80">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-distance">Maximum Distance</label>
+            <input type="range" class="range-slider" id="reg-distance" min="1" max="100" value="25">
+            <div class="range-value" id="reg-distance-value">25 km</div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn--secondary btn--large btn-prev">← Back</button>
+            <button type="button" class="btn btn--primary btn--large btn-next">Continue →</button>
+          </div>
+        </div>
+
+        <!-- ═══ STEP 5: Photos & Agreement ═══ -->
+        <div class="form-step" data-step="5">
+          <h2 class="form-step-title">📸 Add Your Photos</h2>
+          <p class="form-step-subtitle">Upload at least 2 clear photos of yourself. No group photos, sunglasses-only, or heavily filtered images.</p>
+
+          <div class="photo-upload-grid" style="margin-bottom: var(--space-8);">
+            <div class="photo-upload-item">
+              <span class="upload-icon">📷</span>
+              <span class="upload-text">Main Photo</span>
+            </div>
+            <div class="photo-upload-item">
+              <span class="upload-icon">📷</span>
+              <span class="upload-text">Add Photo</span>
+            </div>
+            <div class="photo-upload-item">
+              <span class="upload-icon">📷</span>
+              <span class="upload-text">Add Photo</span>
+            </div>
+            <div class="photo-upload-item">
+              <span class="upload-icon">📷</span>
+              <span class="upload-text">Add Photo</span>
+            </div>
+            <div class="photo-upload-item">
+              <span class="upload-icon">📷</span>
+              <span class="upload-text">Add Photo</span>
+            </div>
+            <div class="photo-upload-item">
+              <span class="upload-icon">📷</span>
+              <span class="upload-text">Add Photo</span>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-tertiary); border-radius: var(--radius-lg); padding: var(--space-5); margin-bottom: var(--space-6);">
+            <p style="font-size: var(--fs-sm); font-weight: var(--fw-semibold); margin-bottom: var(--space-2);">📋 Photo Guidelines:</p>
+            <ul style="font-size: var(--fs-sm); color: var(--text-secondary); line-height: var(--lh-relaxed); padding-left: var(--space-5);">
+              <li style="list-style: disc; margin-bottom: var(--space-1);">Must clearly show your face</li>
+              <li style="list-style: disc; margin-bottom: var(--space-1);">No group photos as your main photo</li>
+              <li style="list-style: disc; margin-bottom: var(--space-1);">No extreme filters or heavy editing</li>
+              <li style="list-style: disc; margin-bottom: var(--space-1);">Must be recent (within last 6 months)</li>
+              <li style="list-style: disc;">No explicit or inappropriate content</li>
+            </ul>
+          </div>
+
+          <!-- Terms & Agreements -->
+          <div style="border-top: 1px solid var(--border-light); padding-top: var(--space-6);">
+            <h3 style="font-family: var(--font-heading); font-size: var(--fs-lg); margin-bottom: var(--space-4);">Agreements</h3>
+
+            <div class="form-group">
+              <label class="form-check">
+                <input type="checkbox" id="reg-agree-terms" required>
+                <span>I agree to the <a href="#" style="color: var(--accent-primary);">Terms of Service</a> and <a href="#" style="color: var(--accent-primary);">Privacy Policy</a>. <span class="required">*</span></span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="form-check">
+                <input type="checkbox" id="reg-agree-safety" required>
+                <span>I agree to follow the <a href="safety.html" style="color: var(--accent-primary);">Community Safety Guidelines</a> and understand that harassment, abuse, or predatory behavior will result in immediate account termination. <span class="required">*</span></span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="form-check">
+                <input type="checkbox" id="reg-agree-age" required>
+                <span>I confirm that I am <strong>at least 18 years old</strong> and that all information provided is accurate and truthful. <span class="required">*</span></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn--secondary btn--large btn-prev">← Back</button>
+            <button type="button" class="btn btn--primary btn--xl btn-submit" style="flex: 1;">
+              🎉 Create My Account
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Login redirect -->
+      <p class="auth-footer" style="text-align: center; margin-top: var(--space-8);">
+        Already have an account? <a href="login.html">Log in here</a>
+      </p>
+    </div>
+  </main>
+
+  <!-- ═══ Help Button ═══ -->
+  <button class="help-btn" id="help-btn" aria-label="Open help panel">❓</button>
+  <aside class="help-panel" id="help-panel" role="dialog" aria-labelledby="help-panel-title">
+    <div class="help-panel-header">
+      <h3 class="help-panel-title" id="help-panel-title">Registration Help</h3>
+      <button class="help-panel-close" aria-label="Close">✕</button>
+    </div>
+    <div class="help-panel-body">
+      <div class="help-item">
+        <div class="help-item-icon">🔒</div>
+        <div class="help-item-content"><h4>Is my data safe?</h4><p>Yes. All personal data is encrypted and never shared with other users. Read our <a href="#">Privacy Policy</a>.</p></div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">🪪</div>
+        <div class="help-item-content"><h4>Why verify my ID?</h4><p>ID verification prevents fake accounts, minors, and predators from accessing the platform.</p></div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">📸</div>
+        <div class="help-item-content"><h4>Photo requirements</h4><p>Upload clear photos showing your face. No heavy filters, group photos, or inappropriate content.</p></div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">📧</div>
+        <div class="help-item-content"><h4>Need help?</h4><p><a href="mailto:support@myperson.com">support@myperson.com</a></p></div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      window.MyPerson?.ThemeManager?.toggle();
+    });
+
+    // Bio character counter
+    const bioInput = document.getElementById('reg-bio');
+    const bioCounter = document.getElementById('bio-counter');
+    if (bioInput && bioCounter) {
+      bioInput.addEventListener('input', () => {
+        const len = bioInput.value.length;
+        bioCounter.textContent = `${len} / 50 minimum characters`;
+        bioCounter.style.color = len >= 50 ? 'var(--success)' : 'var(--text-tertiary)';
+      });
+    }
+
+    // Distance slider value display
+    const distSlider = document.getElementById('reg-distance');
+    const distValue = document.getElementById('reg-distance-value');
+    if (distSlider && distValue) {
+      distSlider.addEventListener('input', () => {
+        distValue.textContent = `${distSlider.value} km`;
+      });
+    }
+  </script>
+</body>
+</html>

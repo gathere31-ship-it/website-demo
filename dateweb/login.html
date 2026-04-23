@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In — MY PERSON | Welcome Back</title>
+  <meta name="description" content="Log in to your MY PERSON account and start connecting with verified matches near you.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ═══ Login Page ═══ -->
+  <main class="auth-page" id="login-page">
+
+    <div class="auth-card">
+      <!-- Logo -->
+      <div class="auth-logo">
+        <a href="index.html">MY <span>PERSON</span></a>
+      </div>
+
+      <h1 class="auth-title">Welcome Back</h1>
+      <p class="auth-subtitle">Log in to continue finding your person.</p>
+
+      <!-- Social Login -->
+      <div class="social-login">
+        <button class="social-btn" data-provider="Google" type="button" id="login-google-btn">
+          <span>🔴</span> Continue with Google
+        </button>
+        <button class="social-btn" data-provider="Facebook" type="button" id="login-facebook-btn">
+          <span>📘</span> Continue with Facebook
+        </button>
+        <button class="social-btn" data-provider="Apple" type="button" id="login-apple-btn">
+          <span>🍎</span> Continue with Apple
+        </button>
+      </div>
+
+      <div class="auth-divider">or</div>
+
+      <!-- Email Login Form -->
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input 
+            type="email" 
+            class="form-input" 
+            id="login-email" 
+            placeholder="your@email.com" 
+            required 
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login-password" style="display: flex; justify-content: space-between; align-items: center;">
+            Password
+            <a href="#" id="forgot-password-link" style="font-size: var(--fs-xs); color: var(--accent-primary); font-weight: var(--fw-medium);">Forgot password?</a>
+          </label>
+          <input 
+            type="password" 
+            class="form-input" 
+            id="login-password" 
+            placeholder="Enter your password" 
+            required 
+            autocomplete="current-password"
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-check">
+            <input type="checkbox" id="login-remember">
+            <span>Remember me for 30 days</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--xl" id="login-submit-btn" style="width: 100%;">
+          Log In
+        </button>
+      </form>
+
+      <!-- Sign Up Link -->
+      <p class="auth-footer">
+        Don't have an account? <a href="register.html">Create one for free</a>
+      </p>
+    </div>
+
+    <!-- Theme Toggle (floating) -->
+    <button class="theme-toggle" id="theme-toggle" 
+      style="position: fixed; top: 24px; right: 24px;" 
+      aria-label="Toggle dark mode">🌙</button>
+
+    <!-- Back to Home -->
+    <a href="index.html" class="btn btn--ghost" 
+      style="position: fixed; top: 24px; left: 24px; gap: var(--space-2);">
+      ← Home
+    </a>
+  </main>
+
+  <!-- ═══ Help Button ═══ -->
+  <button class="help-btn" id="help-btn" aria-label="Open help panel">❓</button>
+  <aside class="help-panel" id="help-panel" role="dialog" aria-labelledby="help-panel-title">
+    <div class="help-panel-header">
+      <h3 class="help-panel-title" id="help-panel-title">Login Help</h3>
+      <button class="help-panel-close" aria-label="Close">✕</button>
+    </div>
+    <div class="help-panel-body">
+      <div class="help-item">
+        <div class="help-item-icon">🔑</div>
+        <div class="help-item-content"><h4>Forgot Password?</h4><p>Click "Forgot password?" above the password field to reset via email.</p></div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">🔒</div>
+        <div class="help-item-content"><h4>Account Locked?</h4><p>After 5 failed attempts, accounts are locked for 30 minutes for security.</p></div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">📧</div>
+        <div class="help-item-content"><h4>Contact Support</h4><p><a href="mailto:support@myperson.com">support@myperson.com</a></p></div>
+      </div>
+      <div class="help-item">
+        <div class="help-item-icon">📞</div>
+        <div class="help-item-content"><h4>Phone</h4><p>+254 700 123 456</p></div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById('theme-toggle')?.addEventListener('click', () => {
+      window.MyPerson?.ThemeManager?.toggle();
+    });
+  </script>
+</body>
+</html>
